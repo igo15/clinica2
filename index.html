@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clínica Odonto Sorriso</title>
+<meta name="claude:search" content="Modelo completo de site para clínica odontológica com logo, serviços, equipe, agendamento online por dentista e horário, e painel administrativo para confirmar agendamentos e editar serviços e equipe. Visual limpo em azul-petróleo e verde. Demonstração, os dados ficam só no navegador.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6fbfb;--card:#fff;--tx:#12303a;--mut:#5b7480;--pri:#0e8a8a;--pri2:#0a6b6b;--bd:#d8e8e8;--ac:#7fd6b0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1b1f;--card:#14272c;--tx:#e6f2f3;--mut:#93aeb5;--pri:#2fc0bd;--pri2:#5fd6d3;--bd:#2a474e}}
+:root[data-theme="dark"]{--bg:#0d1b1f;--card:#14272c;--tx:#e6f2f3;--mut:#93aeb5;--pri:#2fc0bd;--pri2:#5fd6d3;--bd:#2a474e}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--bd);z-index:11}
+header .w{display:flex;justify-content:space-between;align-items:center;height:62px}
+.logo{display:flex;align-items:center;gap:8px;color:var(--tx);text-decoration:none;line-height:1.1}
+.logo b{font-size:1.1rem;color:var(--pri)}.logo small{display:block;font-size:.65rem;letter-spacing:.18em;color:var(--mut)}
+nav a{margin-left:16px;color:var(--tx);text-decoration:none;font-size:.95rem}
+.btn{display:inline-block;background:var(--pri);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-size:1rem;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--pri2)}.btn.s{padding:6px 12px;font-size:.85rem}.btn.o{background:none;color:var(--pri);border:1px solid var(--pri)}.btn.r{background:#c0392b}
+.hero{padding:70px 0 50px;display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.15;margin:0 0 14px}
+.hero p{color:var(--mut);font-size:1.1rem}
+section{padding:44px 0}h2{font-size:1.7rem;margin:0 0 20px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px}
+.c h3{margin:0 0 6px;font-size:1.05rem}.c p{margin:0;color:var(--mut)}
+.av{width:54px;height:54px;border-radius:50%;background:var(--ac);color:#0a4a4a;display:grid;place-items:center;font-weight:700;margin-bottom:10px}
+.f{display:grid;gap:12px;max-width:560px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit}
+label{font-size:.88rem;color:var(--mut)}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sl{display:flex;flex-wrap:wrap;gap:8px}
+.sl button{padding:8px 12px;border:1px solid var(--pri);background:none;color:var(--pri);border-radius:8px;cursor:pointer}
+.sl button.on{background:var(--pri);color:#fff}.sl button:disabled{opacity:.35;cursor:not-allowed;border-color:var(--bd)}
+.ok{display:none;background:var(--card);border:1px solid var(--pri);padding:14px;border-radius:10px}
+.small{font-size:.85rem;color:var(--mut)}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{text-align:left;padding:9px;border-bottom:1px solid var(--bd);font-size:.92rem}
+.tag{padding:2px 9px;border-radius:99px;font-size:.78rem;background:#f1c40f33}.tag.ok2{background:#2ecc7133}.tag.no{background:#e74c3c33}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)}
+footer{border-top:1px solid var(--bd);padding:24px 0;color:var(--mut);font-size:.9rem}footer a{color:var(--mut)}
+.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:#25d366;color:#fff;border-radius:99px;padding:12px 18px;text-decoration:none;font-weight:600;box-shadow:0 4px 14px #0004}
+#adm{display:none}
+@media(max-width:700px){nav a:not(.btn){display:none}.row,.hero{grid-template-columns:1fr}.hero svg{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="lg" viewBox="0 0 48 48"><path d="M24 6c-4-3-12-3-15 3-2 5 0 9 1 14 1 6 1 14 5 17 3 2 4-3 5-8 1-3 2-4 4-4s3 1 4 4c1 5 2 10 5 8 4-3 4-11 5-17 1-5 3-9 1-14-3-6-11-6-15-3z" fill="#0e8a8a"/><path d="M33 3c2 3 1 6-2 7-2-3-1-6 2-7z" fill="#7fd6b0"/><path d="M15 17c1-3 4-4 6-3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></symbol></defs></svg>
+
+<header><div class="w"><a class="logo" href="#"><svg width="38" height="38"><use href="#lg"/></svg><span><b>Odonto Sorriso</b><small>CLÍNICA ODONTOLÓGICA</small></span></a>
+<nav><a href="#servicos">Serviços</a><a href="#equipe">Equipe</a><a href="#local">Localização</a><a class="btn" href="#agendar">Agendar</a></nav></div></header>
+
+<div id="site"><main>
+<div class="w hero"><div><h1>Cuidando do seu sorriso com carinho e tecnologia</h1><p>Atendimento humanizado, equipe especializada e tratamentos para toda a família. Agende online em poucos cliques.</p><p><a class="btn" href="#agendar">Agendar consulta</a></p></div>
+<svg width="100%" height="220" style="color:var(--pri)"><use href="#lg"/></svg></div>
+
+<section id="servicos"><div class="w"><h2>Serviços</h2><div class="g" id="sv"></div></div></section>
+<section id="equipe"><div class="w"><h2>Nossa equipe</h2><div class="g" id="eq"></div></div></section>
+
+<section id="agendar"><div class="w"><h2>Agendamento online</h2>
+<div class="f">
+<div class="row"><div><label for="as">Serviço</label><select id="as"></select></div><div><label for="ae">Profissional</label><select id="ae"></select></div></div>
+<div><label for="ad">Data</label><input id="ad" type="date"></div>
+<div><label>Horário</label><div class="sl" id="sl"><span class="small">Escolha profissional e data.</span></div></div>
+<div class="row"><div><label for="an">Nome</label><input id="an"></div><div><label for="at">Telefone</label><input id="at" type="tel"></div></div>
+<label class="small"><input id="lgpd" type="checkbox" style="width:auto"> Concordo com o uso dos meus dados para contato, conforme a política de privacidade (LGPD).</label>
+<button class="btn" id="ab">Confirmar agendamento</button>
+<div class="ok" id="ok"></div>
+</div></div></section>
+
+<section id="local"><div class="w"><h2>Localização e contato</h2><div class="g">
+<div class="c"><h3>Endereço</h3><p>Rua Exemplo, 123 · Centro<br>Teófilo Otoni, MG</p></div>
+<div class="c"><h3>Horários</h3><p>Seg a Sex: 8h às 12h e 14h às 18h<br>Sáb: 8h às 11h</p></div>
+<div class="c"><h3>Contato</h3><p>(33) 99999-9999<br>contato@clinica.com.br</p></div></div>
+<h3 style="margin-top:28px">Fale conosco</h3>
+<div class="f"><input id="cn" placeholder="Seu nome"><textarea id="cm" rows="3" placeholder="Sua mensagem"></textarea><button class="btn o" id="cb">Enviar pelo WhatsApp</button></div></div></section>
+</main></div>
+
+<footer><div class="w">© 2026 Clínica Odonto Sorriso · <a href="/admin">Área administrativa</a></div></footer>
+<a class="wa" id="wa" target="_blank" rel="noopener">WhatsApp</a>
+
+<script>
+var NUM="5533999999999",$=function(i){return document.getElementById(i)},sel=null,P={services:[],team:[]};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wa(t){return"https://wa.me/"+NUM+"?text="+encodeURIComponent(t)}
+$("wa").href=wa("Olá! Gostaria de mais informações.");
+function ini(n){return n.replace(/^(Dr\.|Dra\.)\s*/,"").split(" ").map(function(x){return x[0]}).slice(0,2).join("")}
+function api(u,o){return fetch(u,o).then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw new Error(j.error||"Erro");return j})})}
+function draw(){var a=$("as").value,b=$("ae").value;
+ $("sv").innerHTML=P.services.map(function(x){return'<div class="c"><h3>'+esc(x.name)+'</h3><p>'+esc(x.descr)+'</p></div>'}).join("");
+ $("eq").innerHTML=P.team.map(function(x){return'<div class="c"><div class="av">'+esc(ini(x.name))+'</div><h3>'+esc(x.name)+'</h3><p>'+esc(x.spec)+'</p></div>'}).join("");
+ $("as").innerHTML=P.services.map(function(x){return"<option>"+esc(x.name)+"</option>"}).join("");
+ $("ae").innerHTML=P.team.map(function(x){return'<option value="'+x.id+'">'+esc(x.name)+"</option>"}).join("");
+ if(a)$("as").value=a;if(b)$("ae").value=b;slots()}
+function hrs(d){var w=new Date(d+"T12:00").getDay();if(w===0)return[];if(w===6)return[8,9,10];return[8,9,10,11,14,15,16,17]}
+function slots(){sel=null;var d=$("ad").value,e=$("ae").value,el=$("sl");
+ if(!d||!e){el.innerHTML='<span class="small">Escolha profissional e data.</span>';return}
+ var h=hrs(d);if(!h.length){el.innerHTML='<span class="small">Sem atendimento neste dia.</span>';return}
+ api("/api/busy?team="+e+"&date="+d).then(function(r){el.innerHTML=h.map(function(x){var t=("0"+x).slice(-2)+":00";return'<button data-h="'+t+'"'+(r.busy.indexOf(t)>-1?" disabled":"")+">"+t+"</button>"}).join("")})}
+$("sl").onclick=function(ev){var b=ev.target.closest("button");if(!b||b.disabled)return;sel=b.dataset.h;[].forEach.call($("sl").children,function(x){x.className=x===b?"on":""})};
+$("ad").min=new Date().toISOString().slice(0,10);$("ad").onchange=$("ae").onchange=slots;
+$("ab").onclick=function(){var o=$("ok"),n=$("an").value.trim(),t=$("at").value.trim(),d=$("ad").value;o.style.display="block";
+ if(!n||!t||!d||!sel||!$("lgpd").checked){o.textContent="Preencha nome, telefone, data, horário e aceite o termo LGPD.";return}
+ var pr=$("ae").options[$("ae").selectedIndex].text,sv=$("as").value,h=sel;
+ api("/api/appointments",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:n,phone:t,service:sv,team:+$("ae").value,date:d,hour:h,consent:true})}).then(function(){
+  var dt=d.split("-").reverse().join("/");slots();
+  o.innerHTML="Agendamento solicitado para "+dt+" às "+h+" com "+esc(pr)+". A recepção confirmará pelo WhatsApp. <a target=\"_blank\" rel=\"noopener\" href=\""+wa("Olá! Agendei "+sv+" em "+dt+" às "+h+" com "+pr+". Nome: "+n)+"\">Avisar pelo WhatsApp</a>"}).catch(function(e){o.textContent=e.message;slots()})};
+$("cb").onclick=function(){window.open(wa("Olá! Sou "+$("cn").value+". "+$("cm").value),"_blank")};
+api("/api/public").then(function(r){P=r;draw()});
+</script>
+</body>
+</html>
